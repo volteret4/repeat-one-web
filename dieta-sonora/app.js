@@ -33,7 +33,7 @@ function settings() {
   try { own = JSON.parse(localStorage.getItem(SETTINGS)) || {}; } catch { /* vacío */ }
   // Si ya usas charts-web en este navegador, se reutilizan sus claves.
   try { charts = JSON.parse(localStorage.getItem('charts-web:settings')) || {}; } catch { /* vacío */ }
-  return {youtube: own.youtube || charts.youtube_key || '', lastfm: own.lastfm || charts.lastfm_key || ''};
+  return {youtube: own.youtube || charts.youtube_key || ''};
 }
 
 let statusTimer;
@@ -125,11 +125,11 @@ function renderSidebar(r) {
       el('a', {href: `https://musicbrainz.org/release-group/${r.mbid}`, target: '_blank', rel: 'noopener'}, 'MusicBrainz ↗'),
       r.artistMbid ? el('a', {href: `https://muspy.com/artist/${r.artistMbid}`, target: '_blank', rel: 'noopener'}, 'Muspy ↗') : null,
       el('a', {href: `https://www.discogs.com/search/?q=${enc}&type=master`, target: '_blank', rel: 'noopener'}, 'Discogs ↗'),
-      el('a', {href: `https://www.last.fm/music/${encodeURIComponent(r.artist)}/${encodeURIComponent(r.name)}`, target: '_blank', rel: 'noopener'}, 'Last.fm ↗'))));
+      el('a', {href: `https://listenbrainz.org/album/${r.mbid}`, target: '_blank', rel: 'noopener'}, 'ListenBrainz ↗'))));
   side.classList.add('open');
   side.scrollTop = 0;
   side.focus({preventScroll: true});
-  loadLastfm(r, info);
+  loadAlbumInfo(r, info);
 }
 
 async function findVideo(r, box, btn) {
@@ -148,31 +148,44 @@ async function findVideo(r, box, btn) {
   }
 }
 
-const stripTags = s => {
-  const t = new DOMParser().parseFromString(String(s || ''), 'text/html').body.textContent || '';
-  return t.replace(/\s*Read more on Last\.fm.*$/s, '').trim();
-};
+// Last.fm cerró su API gratuita (dic 2026). Sin clave: oyentes y escuchas de ListenBrainz,
+// géneros de MusicBrainz y resumen de Wikipedia (vía Wikidata), en español si existe.
+const getJson = (url, opts) => fetch(url, opts).then(res => res.ok ? res.json() : null).catch(() => null);
 
-async function loadLastfm(r, box) {
-  const key = settings().lastfm;
-  if (!key) return;
-  box.replaceChildren(el('h3', {}, 'Sobre el disco'), el('p', {class: 'small'}, 'Cargando…'));
-  const q = new URLSearchParams({method: 'album.getinfo', artist: r.artist, album: r.name, api_key: key, format: 'json', autocorrect: '1'});
-  try {
-    const res = await fetch('https://ws.audioscrobbler.com/2.0/?' + q);
-    const d = await res.json();
-    if (view.selected !== r.mbid) return;
-    if (!res.ok || d.error) throw new Error(d.message || 'HTTP ' + res.status);
-    const a = d.album || {};
-    const tags = [a.tags?.tag].flat().filter(Boolean).slice(0, 6);
-    const wiki = stripTags(a.wiki?.summary);
-    box.replaceChildren(el('h3', {}, 'Sobre el disco'),
-      el('p', {class: 'small'}, `${Number(a.listeners || 0).toLocaleString('es')} oyentes · ${Number(a.playcount || 0).toLocaleString('es')} escuchas`),
-      tags.length ? el('div', {class: 'tags'}, ...tags.map(t => el('span', {}, t.name))) : null,
-      wiki ? el('p', {class: 'wiki'}, wiki) : null);
-  } catch (e) {
-    if (view.selected === r.mbid) box.replaceChildren(el('h3', {}, 'Sobre el disco'), el('p', {class: 'small'}, `Sin datos de Last.fm (${e.message}).`));
+async function wikiSummary(rels) {
+  const wd = (rels || []).find(x => x.type === 'wikidata');
+  const q = wd && wd.url.resource.split('/').pop();
+  if (!q) return '';
+  const d = await getJson(`https://www.wikidata.org/w/api.php?action=wbgetentities&props=sitelinks&sitefilter=eswiki|enwiki&format=json&origin=*&ids=${q}`);
+  const links = d?.entities?.[q]?.sitelinks || {};
+  for (const lang of ['es', 'en']) {
+    const t = links[lang + 'wiki']?.title;
+    if (!t) continue;
+    const sum = await getJson(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t.replace(/ /g, '_'))}`);
+    if (sum?.extract) return sum.extract.trim();
   }
+  return '';
+}
+
+async function loadAlbumInfo(r, box) {
+  box.replaceChildren(el('h3', {}, 'Sobre el disco'), el('p', {class: 'small'}, 'Cargando…'));
+  const [rg, pop] = await Promise.all([
+    getJson(`https://musicbrainz.org/ws/2/release-group/${r.mbid}?inc=genres+tags+url-rels&fmt=json`),
+    getJson('https://api.listenbrainz.org/1/popularity/release-group', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({release_group_mbids: [r.mbid]})}),
+  ]);
+  const wiki = rg ? await wikiSummary(rg.relations) : '';
+  if (view.selected !== r.mbid) return;
+  const p = (pop || [])[0] || {};
+  const tags = [...(rg?.genres || []), ...(rg?.tags || [])].sort((x, y) => (y.count || 0) - (x.count || 0))
+    .map(t => t.name).filter((t, i, all) => all.indexOf(t) === i).slice(0, 6);
+  if (!rg && !p.total_listen_count) {
+    box.replaceChildren(el('h3', {}, 'Sobre el disco'), el('p', {class: 'small'}, 'Sin datos de MusicBrainz ni ListenBrainz.'));
+    return;
+  }
+  box.replaceChildren(el('h3', {}, 'Sobre el disco'),
+    p.total_listen_count ? el('p', {class: 'small'}, `${Number(p.total_user_count || 0).toLocaleString('es')} oyentes · ${Number(p.total_listen_count).toLocaleString('es')} escuchas en ListenBrainz`) : null,
+    tags.length ? el('div', {class: 'tags'}, ...tags.map(t => el('span', {}, t))) : null,
+    wiki ? el('p', {class: 'wiki'}, wiki) : null);
 }
 
 async function ingest(raw, source) {
@@ -223,7 +236,6 @@ $('b-muspy').addEventListener('click', () => $('d-muspy').showModal());
 $('b-settings').addEventListener('click', () => {
   const s = settings();
   $('s-yt').value = s.youtube;
-  $('s-lfm').value = s.lastfm;
   $('d-settings').showModal();
 });
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
@@ -264,7 +276,7 @@ $('m-sample').addEventListener('click', async () => {
 });
 
 $('s-save').addEventListener('click', () => {
-  localStorage.setItem(SETTINGS, JSON.stringify({youtube: $('s-yt').value.trim(), lastfm: $('s-lfm').value.trim()}));
+  localStorage.setItem(SETTINGS, JSON.stringify({youtube: $('s-yt').value.trim()}));
   $('d-settings').close();
   notify('Claves guardadas en este navegador.');
   if (view.selected) select(view.selected);

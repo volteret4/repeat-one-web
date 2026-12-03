@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self' https://cloud.umami.is; img-src 'self' data: https://coverartarchive.org https://archive.org https://*.archive.org https://*.scdn.co https://lastfm.freetls.fastly.net https://*.ytimg.com; connect-src https://ws.audioscrobbler.com https://www.googleapis.com https://cloud.umami.is https://api-gateway.umami.dev; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self' https://cloud.umami.is; img-src 'self' data: https://coverartarchive.org https://archive.org https://*.archive.org https://*.scdn.co https://lastfm.freetls.fastly.net https://*.ytimg.com; connect-src https://musicbrainz.org https://api.listenbrainz.org https://www.wikidata.org https://es.wikipedia.org https://en.wikipedia.org https://www.googleapis.com https://cloud.umami.is https://api-gateway.umami.dev; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Dieta Sonora</title>
 <link rel="stylesheet" href="style.css">
@@ -70,12 +70,9 @@
 <dialog id="d-settings">
 <button type="button" class="x" data-close aria-label="Cerrar">×</button>
 <h2>Ajustes y datos</h2>
-<p class="small">Las claves son opcionales y se guardan en este navegador. Todas las páginas de <code>volteret4.github.io</code> comparten este almacenamiento: usa claves propias y restríngelas.</p>
+<p class="small">La clave es opcional y se guarda en este navegador. Todas las páginas de <code>volteret4.github.io</code> comparten este almacenamiento: usa claves propias y restríngelas.</p>
 <label>Clave de la API de YouTube, para buscar vídeos al pulsar un disco
 <input id="s-yt" type="password" autocomplete="off">
-</label>
-<label>Clave de la API de Last.fm, para datos de artista y disco
-<input id="s-lfm" type="password" autocomplete="off">
 </label>
 <p><button type="button" id="s-save" class="primary">Guardar claves</button></p>
 <h3>Tus datos</h3>
