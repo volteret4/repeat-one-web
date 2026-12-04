@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instalador de REPEAT-ONE: eliges módulos, clona los repos y prepara cada .env.
+# Instalador de tumtumpa: eliges módulos, clona los repos y prepara cada .env.
 #
 #   scripts/up.sh                                menú y "up -d --build"
 #   scripts/up.sh --list                         lista los módulos
@@ -74,7 +74,7 @@ docker compose version >/dev/null 2>&1 || { echo "Hace falta el plugin docker co
 
 if [ ${#PROFILES[@]} -eq 0 ]; then
   [ -t 0 ] || { echo "Sin terminal: indica los módulos con --profile." >&2; exit 1; }
-  echo "Módulos de REPEAT-ONE:"
+  echo "Módulos de tumtumpa:"
   i=1
   for p in "${ORDER[@]}"; do printf '%3d) %-22s %s\n' "$i" "$p" "${DESC[$p]}"; i=$((i + 1)); done
   read -r -p "Números separados por espacios (o «todos»): " choice

@@ -4,7 +4,7 @@ import {allReleases, getMeta, putReleases, setMeta, wipe} from './db.js';
 
 const SETTINGS = 'repeat-one:dieta-sonora:settings';
 const SITE_ORIGIN = 'https://volteret4.github.io';
-const SITE = SITE_ORIGIN + '/repeat-one-web/dieta-sonora/';
+const SITE = SITE_ORIGIN + '/tumtumpa-web/dieta-sonora/';
 const MUSPY_ORIGINS = ['https://muspy.com', 'https://www.muspy.com'];
 const STATE_LABEL = {pending: 'Pendiente', owned: 'Ya lo tengo', listened: 'Escuchado', dismissed: 'Descartar'};
 const EMPTY = {

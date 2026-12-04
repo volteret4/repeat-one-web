@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Comprueba los requisitos y arranca el instalador web de REPEAT-ONE (scripts/instalador/).
+# Comprueba los requisitos y arranca el instalador web de tumtumpa (scripts/instalador/).
 #
 # La web corre en el host, no en Docker, y nunca lanza ni para contenedores:
 # escribe los .env y te da el comando de scripts/up.sh para que lo ejecutes tú.

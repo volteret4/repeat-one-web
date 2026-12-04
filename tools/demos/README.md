@@ -1,6 +1,6 @@
 # Demos con datos reales
 
-Cada carpeta `demo/<módulo>/` es la web real de un servicio local de REPEAT-ONE grabada con
+Cada carpeta `demo/<módulo>/` es la web real de un servicio local de tumtumpa grabada con
 un extracto de datos: `demo/_replay/replay.js` contesta sus llamadas a la API con lo grabado,
 y lo que cambiaría algo (guardar, borrar, sincronizar) solo muestra un aviso.
 

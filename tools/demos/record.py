@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Graba una demo de un servicio local de REPEAT-ONE para publicarla como estática.
+"""Graba una demo de un servicio local de tumtumpa para publicarla como estática.
 
 Abre la web del servicio (por un túnel SSH a 127.0.0.1:<puerto>), guarda el HTML,
 los ficheros que carga y las respuestas GET de su API mientras se ejecutan unas

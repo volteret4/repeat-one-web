@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Instalador web de REPEAT-ONE.
+"""Instalador web de tumtumpa.
 
 Corre en el host, fuera de Docker, y solo con la biblioteca estándar. Sirve
 una página para elegir módulos y rellenar sus variables. Clona los repos
@@ -480,7 +480,7 @@ def commands_for(module_list: list[dict]) -> dict:
 # ── HTTP ─────────────────────────────────────────────────────────────────────
 
 class Handler(http.server.BaseHTTPRequestHandler):
-    server_version = "repeat-one-instalador"
+    server_version = "tumtumpa-instalador"
     token = ""
     allowed_hosts: set[str] = set()
 

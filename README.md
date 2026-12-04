@@ -1,8 +1,8 @@
-# REPEAT-ONE
+# tumtumpa
 
 Herramientas para encontrar, ordenar y escuchar música. Cada una es un repo independiente; este reúne:
 
-- **El índice público**: <https://volteret4.github.io/repeat-one-web/>. Pulsa un módulo para saber qué hace, probarlo y llegar a su repo.
+- **El índice público**: <https://volteret4.github.io/tumtumpa-web/>. Pulsa un módulo para saber qué hace, probarlo y llegar a su repo.
 - **Dieta Sonora para navegador**, en [`dieta-sonora/`](dieta-sonora/): guarda los datos en tu navegador y obtiene los discos de Muspy.
 - **Simulaciones**, en [`demo/`](demo/), de los módulos sin versión pública. Usan datos inventados y no se conectan a nada.
 - **El instalador**, que levanta en tu servidor los módulos que elijas.
@@ -28,11 +28,11 @@ Los módulos que el índice muestra solo como simulación y sin repo no están p
 Necesitas Docker con el plugin `docker compose`, `git`, `python3` y `bash` 4 o superior.
 
 ```bash
-git clone https://github.com/volteret4/repeat-one-web.git
+git clone https://github.com/volteret4/tumtumpa-web.git
 ```
 
 ```bash
-cd repeat-one-web && scripts/up.sh
+cd tumtumpa-web && scripts/up.sh
 ```
 
 El asistente te enseña los módulos y eliges por número. Para cada uno:

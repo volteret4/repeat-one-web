@@ -70,10 +70,10 @@ function panelBody(m) {
   if (m.repos.length) body.push(...m.repos.map(r => link(`Repositorio ${r.label}`, r.url, 'btn ghost')));
   else body.push(el('p', {class: 'empty'}, 'Su código no está publicado por ahora.'));
   if (m.profile) {
-    body.push(link('Instalar desde REPEAT-ONE', README, 'btn ghost'),
+    body.push(link('Instalar desde tumtumpa', README, 'btn ghost'),
       el('p', {class: 'detail'}, 'Se elige en el menú del instalador: ', ...m.profile.split(', ').flatMap((p, i) => [i ? ', ' : '', el('code', {}, p)]), '.'));
   } else if (m.repos.length) {
-    body.push(el('p', {class: 'detail'}, 'No se instala con REPEAT-ONE: su README explica cómo hacerlo por separado.'));
+    body.push(el('p', {class: 'detail'}, 'No se instala con tumtumpa: su README explica cómo hacerlo por separado.'));
   }
   return body;
 }

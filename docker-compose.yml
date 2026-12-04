@@ -17,7 +17,7 @@ services:
       - "5010:5001"
     extra_hosts:
       - "host.docker.internal:host-gateway"
-    networks: [repeat_one]
+    networks: [tumtumpa]
     labels:
       ofelia.enabled: "true"
       ofelia.job-exec.dieta-sonora-daily.schedule: "0 0 1 * * *"
@@ -36,7 +36,7 @@ services:
       - ./services/bancamp_imap:/app
     ports:
       - "8765:8765"
-    networks: [repeat_one]
+    networks: [tumtumpa]
     labels:
       ofelia.enabled: "true"
       ofelia.job-exec.bandcamp-update.schedule: "0 45 5 * * *"
@@ -55,7 +55,7 @@ services:
       - ./services/freshrss_embeeds:/app
     ports:
       - "8766:8765"
-    networks: [repeat_one]
+    networks: [tumtumpa]
 
   charts-sellos:
     profiles: ["charts_sellos"]
@@ -72,7 +72,7 @@ services:
       - ./services/charts_sellos/data:/app/data
     ports:
       - "8792:8792"
-    networks: [repeat_one]
+    networks: [tumtumpa]
 
   charts-artistas:
     profiles: ["charts_artistas"]
@@ -89,7 +89,7 @@ services:
       - ./services/charts_artistas/data:/app/data
     ports:
       - "8793:8793"
-    networks: [repeat_one]
+    networks: [tumtumpa]
 
   escuchowsky:
     profiles: ["escuchowsky"]
@@ -109,7 +109,7 @@ services:
       - ./logs/escuchowsky:/app/logs
     ports:
       - "8751:5001"
-    networks: [repeat_one]
+    networks: [tumtumpa]
 
   musthear:
     profiles: ["escuchowsky"]
@@ -129,7 +129,7 @@ services:
       - ./logs/musthear:/app/logs
     ports:
       - "8752:5002"
-    networks: [repeat_one]
+    networks: [tumtumpa]
 
   tumtumpa-discover:
     profiles: ["escuchowsky"]
@@ -147,7 +147,7 @@ services:
       - ./logs/tumtumpa:/app/logs
     ports:
       - "8753:5001"
-    networks: [repeat_one]
+    networks: [tumtumpa]
 
   encarta:
     profiles: ["encarta"]
@@ -159,7 +159,7 @@ services:
       - ./services/encarta/data:/data
     ports:
       - "8777:8765"
-    networks: [repeat_one]
+    networks: [tumtumpa]
 
   sellos-discograficos:
     profiles: ["sellos_discograficos"]
@@ -174,7 +174,7 @@ services:
       - ./services/sellos-discograficos/covers:/app/covers
     ports:
       - "8757:8000"
-    networks: [repeat_one]
+    networks: [tumtumpa]
 
   sellos-discograficos-web:
     profiles: ["sellos_discograficos"]
@@ -185,7 +185,7 @@ services:
       - sellos-discograficos
     ports:
       - "8758:80"
-    networks: [repeat_one]
+    networks: [tumtumpa]
 
   # Tareas diarias. Necesita el socket de Docker: elígelo solo si confías en lo que corre en esta máquina.
   ofelia:
@@ -196,8 +196,8 @@ services:
     command: daemon --docker
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
-    networks: [repeat_one]
+    networks: [tumtumpa]
 
 networks:
-  repeat_one:
+  tumtumpa:
     driver: bridge

@@ -1,6 +1,6 @@
 // Catálogo del índice: lo único que hay que tocar para añadir o cambiar un módulo.
 // kind: 'public' = versión pública real; 'sim' = simulación o demo (replay: con datos reales);
-//       'blog' = blog para leer; 'script' = script sin web; 'app' = aplicación de terceros que usa REPEAT-ONE.
+//       'blog' = blog para leer; 'script' = script sin web; 'app' = aplicación de terceros que usa tumtumpa.
 // tags: etiquetas de los botones de filtro (TAGS). Un módulo puede tener varias.
 const GH = 'https://github.com/volteret4/';
 const PAGES = 'https://volteret4.github.io/';
@@ -107,7 +107,7 @@ export const MODULES = [
     what: 'Ordena los discos y artistas de tu colección por cuánto hace que no los escuchas en Last.fm, y te dice si además están guardados en qBittorrent, para decidir qué borrar con más confianza.',
     demo: 'olvidados', replay: true, repos: [{label: 'discos_olvidados', url: GH + 'discos_olvidados'}]},
   {id: 'ya-lo-tengo', label: 'Ya lo tengo', group: 'Herramientas', kind: 'servicio', tags: ['herramientas'], short: '¿Tienes ese disco? ¿Lo has escuchado?',
-    what: 'Pinta al lado de cada disco, en cualquier web de REPEAT-ONE, si lo tienes en tu servidor de música, si lo estás descargando, cuántas veces lo has escuchado y cuántos temas suyos hay en Mix.',
+    what: 'Pinta al lado de cada disco, en cualquier web de tumtumpa, si lo tienes en tu servidor de música, si lo estás descargando, cuántas veces lo has escuchado y cuántos temas suyos hay en Mix.',
     detail: 'Una API pequeña y un script que cada web carga para dibujar los iconos. Cada fuente (Subsonic, qBittorrent, escuchas, Mix) es opcional.',
     repos: [{label: 'ya_lo_tengo', url: GH + 'ya_lo_tengo'}], profile: 'ya_lo_tengo'},
   {id: 'generos', label: 'Géneros', group: 'Herramientas', kind: 'servicio', tags: ['herramientas'], short: 'Una sola taxonomía para la etiqueta GENRE',
@@ -128,9 +128,9 @@ export const MODULES = [
   {id: 'stats', label: 'Dieta Sonora — Estadísticas', group: 'Estadísticas', kind: 'sim', tags: ['estadisticas'], short: 'Cuánto tardas en escuchar lo que sale',
     what: 'Mide el tiempo que pasa desde que sale un disco hasta que lo consigues y lo escuchas, por artista y por género.', demo: 'stats', replay: true, repos: [{label: 'dieta_sonora', url: GH + 'dieta_sonora'}], profile: 'dieta_sonora_stats'},
 
-  {id: 'lastfm-scrobbles', label: 'Last.fm Scrobbles', group: 'Estadísticas', kind: 'servicio', tags: ['estadisticas'], short: 'Todo tu historial de escuchas en una base',
-    what: 'Descarga cada noche tus escuchas de Last.fm y ListenBrainz, quita los duplicados entre los dos y las guarda en una base que leen las estadísticas, el explorador de escuchas y los iconos de «ya lo tengo».',
-    repos: [{label: 'lastfm_scrobbles', url: GH + 'lastfm_scrobbles'}], profile: 'lastfm_scrobbles'},
+  {id: 'scrobbles', label: 'Scrobbles', group: 'Estadísticas', kind: 'servicio', tags: ['estadisticas'], short: 'Todo tu historial de escuchas en una base',
+    what: 'Descarga cada noche tus escuchas de ListenBrainz (enlazado a Last.fm, tiene el mismo historial) y las guarda en una base que leen las estadísticas, el explorador de escuchas y los iconos de «ya lo tengo».',
+    repos: [{label: 'scrobbles', url: GH + 'scrobbles'}], profile: 'scrobbles'},
 
   // ── Mix
   {id: 'mixxx', label: 'Mixxx Info', group: 'Mix', kind: 'sim', tags: ['mix'], short: 'Ficha de cada tema para pinchar',
@@ -148,9 +148,9 @@ export const MODULES = [
   {id: 'vvmm', label: 'VVMM', group: 'Blogs', kind: 'blog', tags: ['imprescindible'], short: 'Discos, escuchas semanales y colección',
     what: 'Blog de música: un post por disco, las escuchas de cada semana con reproductor y la colección de vinilos.',
     try: [{label: 'Leer el blog', url: PAGES + 'vvmm/'}], repos: [{label: 'vvmm', url: GH + 'vvmm'}], profile: null},
-  {id: 'tumtumpa', label: 'Tumtumpá', group: 'Blogs', kind: 'blog', tags: [], short: 'Blog de opiniones sobre discos',
+  {id: 'amoascucha', label: 'Amoascuchá', group: 'Blogs', kind: 'blog', tags: [], short: 'Blog de opiniones sobre discos',
     what: 'Un blog con opiniones personales sobre discos, hecho con Hugo y publicado como web estática.',
-    try: [{label: 'Leer el blog', url: PAGES + 'tumtumpa/'}], repos: [{label: 'tumtumpa', url: GH + 'tumtumpa'}], profile: null},
+    try: [{label: 'Leer el blog', url: PAGES + 'amoascucha/'}], repos: [{label: 'amoascucha', url: GH + 'amoascucha'}], profile: null},
   {id: 'notas', label: 'Notas', group: 'Blogs', kind: 'blog', tags: [], short: 'Apuntes de sistemas, terminal y scripts',
     what: 'Notas técnicas: Linux, contenedores, redes, Proxmox, git y los scripts que sostienen todo esto.',
     try: [{label: 'Leer el blog', url: PAGES + 'notas/'}], repos: [{label: 'notas', url: GH + 'notas'}], profile: null},
@@ -166,7 +166,7 @@ export const MODULES = [
 
   // ── Apps que usa
   {id: 'navidrome', label: 'Navidrome', group: 'Apps que usa', kind: 'app', tags: [], short: 'Servidor de música compatible con Subsonic',
-    what: 'Sirve tu colección por la web y a cualquier app Subsonic. REPEAT-ONE lee su biblioteca y crea playlists en él.',
+    what: 'Sirve tu colección por la web y a cualquier app Subsonic. tumtumpa lee su biblioteca y crea playlists en él.',
     try: [{label: 'Probar su demo', url: 'https://demo.navidrome.org'}, {label: 'navidrome.org', url: 'https://www.navidrome.org'}], repos: [], profile: null},
   {id: 'dsub', label: 'DSub2000', group: 'Apps que usa', kind: 'app', tags: [], short: 'Cliente Subsonic para Android',
     what: 'Escucha tu colección desde el móvil, con caché para cuando no hay conexión. Funciona con Navidrome y Airsonic.',
@@ -175,8 +175,8 @@ export const MODULES = [
     what: 'Guarda el calendario de discos pendientes que llenan los scripts de Muspy y Last.fm.',
     try: [{label: 'radicale.org', url: 'https://radicale.org'}], repos: [], profile: null},
   {id: 'freshrss-app', label: 'FreshRSS', group: 'Apps que usa', kind: 'app', tags: [], short: 'Lector de feeds autoalojado',
-    what: 'Sigue blogs y revistas de música. El módulo FreshRSS de REPEAT-ONE saca de aquí la música enlazada.',
+    what: 'Sigue blogs y revistas de música. El módulo FreshRSS de tumtumpa saca de aquí la música enlazada.',
     try: [{label: 'Probar su demo', url: 'https://demo.freshrss.org'}, {label: 'freshrss.org', url: 'https://freshrss.org'}], repos: [], profile: null},
 ];
 
-export const README = GH + 'repeat-one-web#instalación';
+export const README = GH + 'tumtumpa-web#instalación';

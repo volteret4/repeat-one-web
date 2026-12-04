@@ -1,4 +1,4 @@
-// Reproduce una demo grabada de un servicio local de REPEAT-ONE.
+// Reproduce una demo grabada de un servicio local de tumtumpa.
 // Se carga antes que el código de la web: contesta sus llamadas a la API con las
 // respuestas guardadas (un extracto de datos reales) y convierte en simulación
 // cualquier acción que cambiaría algo. Necesita window.REPLAY = {mod, root, map, ports}.
